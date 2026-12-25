@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Quantum Neko ($QNEKO) | The Post-Quantum AI Cat on Solana</title>
+<meta name="description" content="Quantum Neko ($QNEKO): the first post-quantum AI cat running wild on Solana. Simultaneously pumping and napping until you check the chart." />
+<meta name="theme-color" content="#070815" />
+<meta property="og:title" content="Quantum Neko ($QNEKO)" />
+<meta property="og:description" content="The first post-quantum AI cat running wild on Solana." />
+<meta property="og:image" content="logo.jpg" />
+<link rel="icon" type="image/jpeg" href="logo.jpg" />
+<link rel="apple-touch-icon" href="logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070815;
+    --bg-2:#0b0d22;
+    --card:rgba(16,18,44,.72);
+    --line:rgba(120,140,255,.16);
+    --cyan:#00f0ff;
+    --purple:#9b4dff;
+    --pink:#e05cff;
+    --text:#eef1ff;
+    --muted:#a3a9cc;
+    --display:'Orbitron','Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --body:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{
+    font-family:var(--body);color:var(--text);background:var(--bg);
+    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(900px 600px at 80% -10%, rgba(155,77,255,.22), transparent 60%),
+      radial-gradient(800px 600px at -10% 30%, rgba(0,240,255,.12), transparent 60%),
+      radial-gradient(900px 700px at 50% 110%, rgba(155,77,255,.14), transparent 60%),
+      var(--bg);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(120,140,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,255,.06) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse at center, #000 30%, transparent 80%);
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1140px,92%);margin:0 auto}
+  .grad{
+    background:linear-gradient(90deg,var(--cyan),#7aa8ff 45%,var(--purple) 80%,var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  /* NAV */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(7,8,21,.72);border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;letter-spacing:.06em;font-size:1.05rem}
+  .brand img{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(0,240,255,.55);box-shadow:0 0 14px rgba(0,240,255,.35)}
+  .brand span span{color:var(--cyan)}
+  .links{display:none;gap:28px;font-weight:500;color:var(--muted)}
+  .links a{transition:color .2s}
+  .links a:hover{color:var(--cyan)}
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .menu-btn{display:inline-flex;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:10px;width:42px;height:42px;align-items:center;justify-content:center;cursor:pointer}
+  .menu-btn svg{width:22px;height:22px}
+  .mobile-menu{display:none;flex-direction:column;padding:8px 4% 16px;border-top:1px solid var(--line)}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{padding:12px 6px;color:var(--muted);border-bottom:1px solid rgba(120,140,255,.08);font-weight:500}
+
+  /* BUTTONS */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 20px;border-radius:12px;font-weight:700;font-size:.95rem;letter-spacing:.01em;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s, box-shadow .18s, background .18s, border-color .18s;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{
+    color:#03040c;background:linear-gradient(90deg,var(--cyan),#6fd3ff 55%,#b48bff);
+    box-shadow:0 0 0 1px rgba(0,240,255,.4),0 8px 28px rgba(0,240,255,.28);
+  }
+  .btn-primary:hover{box-shadow:0 0 0 1px rgba(0,240,255,.6),0 10px 36px rgba(0,240,255,.45)}
+  .btn-ghost{color:var(--text);background:rgba(155,77,255,.10);border-color:rgba(155,77,255,.45)}
+  .btn-ghost:hover{border-color:var(--purple);box-shadow:0 0 22px rgba(155,77,255,.35)}
+  .btn-cyan{color:var(--text);background:rgba(0,240,255,.08);border-color:rgba(0,240,255,.4)}
+  .btn-cyan:hover{border-color:var(--cyan);box-shadow:0 0 22px rgba(0,240,255,.3)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-sm{padding:9px 16px;font-size:.88rem;border-radius:10px}
+
+  /* HERO */
+  .hero{padding:44px 0 56px;text-align:center;position:relative}
+  .mascot{position:relative;width:min(290px,72vw);aspect-ratio:1;margin:0 auto 26px;display:grid;place-items:center}
+  .mascot .glow{
+    position:absolute;inset:-14%;border-radius:50%;
+    background:radial-gradient(circle, rgba(0,240,255,.30), rgba(155,77,255,.22) 45%, transparent 70%);
+    filter:blur(18px);animation:pulse 4.5s ease-in-out infinite;
+  }
+  .mascot img{
+    position:relative;width:78%;height:78%;object-fit:cover;border-radius:50%;
+    border:2px solid rgba(0,240,255,.55);
+    box-shadow:0 0 30px rgba(0,240,255,.35),0 0 70px rgba(155,77,255,.35), inset 0 0 30px rgba(7,8,21,.4);
+  }
+  .orbit{position:absolute;border-radius:50%;border:1.5px solid transparent;pointer-events:none}
+  .orbit::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;top:-5px;left:50%;margin-left:-4.5px}
+  .o1{inset:-2%;border-top-color:rgba(0,240,255,.85);border-right-color:rgba(0,240,255,.25);transform:rotate(-20deg);animation:spin 9s linear infinite}
+  .o1::after{background:var(--cyan);box-shadow:0 0 12px 3px var(--cyan)}
+  .o2{inset:-10%;border-bottom-color:rgba(155,77,255,.9);border-left-color:rgba(224,92,255,.3);transform:rotateX(66deg) rotate(30deg);animation:spin2 13s linear infinite}
+  .o2::after{background:var(--pink);box-shadow:0 0 12px 3px var(--purple)}
+  .o3{inset:-17%;border-left-color:rgba(0,240,255,.55);border-bottom-color:rgba(155,77,255,.35);transform:rotateX(70deg) rotate(-40deg);animation:spin3 18s linear infinite reverse}
+  .o3::after{background:#fff;box-shadow:0 0 10px 3px var(--cyan);width:6px;height:6px;margin-left:-3px;top:-3px}
+  @keyframes spin{to{transform:rotate(340deg)}}
+  @keyframes spin2{to{transform:rotateX(66deg) rotate(390deg)}}
+  @keyframes spin3{to{transform:rotateX(70deg) rotate(320deg)}}
+  @keyframes pulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+    font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--cyan);border:1px solid rgba(0,240,255,.35);background:rgba(0,240,255,.07);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#39ff9a;box-shadow:0 0 10px #39ff9a;animation:pulse 1.8s infinite}
+  h1{
+    font-family:var(--display);font-weight:900;line-height:1.08;letter-spacing:.02em;
+    font-size:clamp(2rem,8.2vw,4.4rem);margin:18px 0 14px;
+  }
+  h1 small{display:block;font-size:.42em;letter-spacing:.22em;margin-top:10px;color:var(--purple);-webkit-text-fill-color:var(--purple)}
+  .tagline{max-width:680px;margin:0 auto 26px;color:#c9ceef;font-size:clamp(1rem,2.4vw,1.2rem)}
+  .tagline em{font-style:normal;color:var(--cyan)}
+
+  /* CA BOX */
+  .ca{
+    max-width:680px;margin:0 auto 24px;padding:12px 12px 12px 18px;border-radius:16px;
+    display:flex;align-items:center;gap:12px;text-align:left;
+    background:linear-gradient(180deg,rgba(16,18,44,.9),rgba(10,11,30,.9));
+    border:1px solid rgba(0,240,255,.28);
+    box-shadow:0 0 0 1px rgba(155,77,255,.12), 0 10px 40px rgba(0,0,0,.35);
+  }
+  .ca-label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .ca-body{flex:1;min-width:0}
+  .ca-value{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;
+    font-size:clamp(.82rem,2.6vw,1.02rem);color:var(--cyan);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    letter-spacing:.04em;
+  }
+  .copy-btn{flex:none}
+  .copy-btn.copied{background:linear-gradient(90deg,#39ff9a,#00f0ff)}
+
+  .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:680px;margin:0 auto}
+  .soon-note{margin-top:14px;font-size:.82rem;color:var(--muted)}
+
+  /* SECTIONS */
+  section{padding:64px 0}
+  .sec-head{text-align:center;max-width:700px;margin:0 auto 36px}
+  .kicker{font-family:var(--display);font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4.6vw,2.5rem);margin-top:8px;letter-spacing:.02em;line-height:1.15}
+  .sec-head p{color:var(--muted);margin-top:12px}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:1fr}
+  .card{
+    position:relative;padding:24px;border-radius:18px;background:var(--card);
+    border:1px solid var(--line);backdrop-filter:blur(8px);
+    transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),transparent);opacity:.0;transition:opacity .2s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(0,240,255,.4);box-shadow:0 14px 40px rgba(0,0,0,.35),0 0 30px rgba(155,77,255,.18)}
+  .card:hover::before{opacity:1}
+  .icon{
+    width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px;
+    background:linear-gradient(135deg,rgba(0,240,255,.16),rgba(155,77,255,.2));
+    border:1px solid rgba(0,240,255,.28);
+  }
+  .card h3{font-family:var(--display);font-size:1.05rem;font-weight:700;letter-spacing:.03em;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.96rem}
+
+  /* TOKENOMICS */
+  .tok{grid-template-columns:repeat(2,1fr)}
+  .stat{text-align:center;padding:22px 14px}
+  .stat .icon{margin:0 auto 12px}
+  .stat .big{font-family:var(--display);font-weight:800;font-size:clamp(1.15rem,3.6vw,1.7rem);letter-spacing:.02em}
+  .stat .lbl{color:var(--muted);font-size:.86rem;margin-top:6px;letter-spacing:.04em}
+  .ok{color:#39ff9a}
+  .tok .span2{grid-column:span 2}
+
+  /* STEPS */
+  .step{display:flex;gap:18px;align-items:flex-start}
+  .num{
+    flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+    font-family:var(--display);font-weight:800;font-size:1.15rem;color:#03040c;
+    background:linear-gradient(135deg,var(--cyan),#9b7bff);
+    box-shadow:0 0 22px rgba(0,240,255,.35);
+  }
+  .step h3{margin-bottom:4px}
+  .steps-cta{text-align:center;margin-top:28px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+  /* ROADMAP */
+  .phase{position:relative;padding-left:26px}
+  .phase::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(var(--cyan),var(--purple))}
+  .phase .ph{font-family:var(--display);font-size:.75rem;letter-spacing:.22em;color:var(--purple);font-weight:700}
+  .phase h3{font-size:1.15rem;margin:4px 0 12px}
+  .phase ul{list-style:none}
+  .phase li{color:var(--muted);padding:5px 0 5px 24px;position:relative}
+  .phase li::before{content:"◆";position:absolute;left:2px;top:5px;font-size:.6rem;color:var(--cyan)}
+
+  /* FOOTER */
+  footer{padding:48px 0 36px;border-top:1px solid var(--line);background:rgba(5,6,16,.6);text-align:center}
+  .foot-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);font-weight:800;letter-spacing:.06em}
+  .foot-brand img{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(155,77,255,.6)}
+  .socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+  .socials a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:.2s}
+  .socials a:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(0,240,255,.3);transform:translateY(-2px)}
+  .socials svg{width:20px;height:20px;fill:currentColor}
+  .foot-ca{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;color:var(--muted);word-break:break-all}
+  .disclaimer{max-width:720px;margin:18px auto 0;color:#7f86ad;font-size:.82rem}
+  .copy{margin-top:14px;color:#5f6590;font-size:.78rem}
+
+  /* TOAST */
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:rgba(10,12,30,.95);border:1px solid rgba(0,240,255,.45);color:var(--text);
+    padding:10px 18px;border-radius:12px;font-weight:600;font-size:.9rem;z-index:100;
+    box-shadow:0 0 24px rgba(0,240,255,.25);transition:.25s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:640px){
+    .g3{grid-template-columns:repeat(3,1fr)}
+    .tok{grid-template-columns:repeat(3,1fr)}
+    .tok .span2{grid-column:span 3}
+    .cta{display:flex;flex-wrap:wrap;justify-content:center}
+  }
+  @media (min-width:860px){
+    .links{display:flex}
+    .menu-btn{display:none}
+    .mobile-menu{display:none!important}
+    .hero{padding:64px 0 80px}
+    .mascot{width:340px}
+    .tok{grid-template-columns:repeat(5,1fr)}
+    .tok .span2{grid-column:span 5}
+    section{padding:84px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Quantum Neko home">
+      <img src="logo.jpg" alt="Quantum Neko logo" width="38" height="38" />
+      <span>$<span>QNEKO</span></span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#tokenomics">Tokenomics</a>
+      <a href="#howtobuy">How to Buy</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-primary btn-sm" href="#buy" data-link="pumpfun">Buy $QNEKO</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#about">About</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#howtobuy">How to Buy</a>
+    <a href="#roadmap">Roadmap</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="buy">
+    <div class="wrap">
+      <div class="mascot" aria-hidden="false">
+        <div class="glow"></div>
+        <div class="orbit o1"></div>
+        <div class="orbit o2"></div>
+        <div class="orbit o3"></div>
+        <img src="logo.jpg" alt="Quantum Neko, a white fluffy cat wearing neon cyber visor goggles" width="512" height="512" />
+      </div>
+
+      <div class="pill"><span class="dot"></span> Launching Soon on Solana</div>
+      <h1><span class="grad">QUANTUM NEKO</span><small>($QNEKO)</small></h1>
+      <p class="tagline"><em>"The first post-quantum AI cat running wild on Solana.</em> Simultaneously pumping and napping until you check the chart."</p>
+
+      <div class="ca" role="group" aria-label="Contract address">
+        <div class="ca-body">
+          <div class="ca-label">Contract Address (CA)</div>
+          <div class="ca-value" id="caValue" data-ca>LAUNCHING SOON ON SOLANA</div>
+        </div>
+        <button class="btn btn-primary btn-sm copy-btn" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span id="copyLabel">Copy</span>
+        </button>
+      </div>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="#howtobuy" data-link="pumpfun">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          Buy on Pump.fun
+        </a>
+        <a class="btn btn-ghost" href="#tokenomics" data-link="dexscreener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+          Dexscreener
+        </a>
+        <a class="btn btn-cyan" href="#roadmap" data-link="telegram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 3.3 2.9 10.6c-1 .4-1 1.1-.2 1.4l4.8 1.5 1.9 5.7c.2.6.1.8.8.8.5 0 .8-.2 1.1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.5-1.5zM8.3 13.1l10.4-6.6c.5-.3 1-.1.6.2l-8.9 8-.3 3.6-1.8-5.2z"/></svg>
+          Join Telegram
+        </a>
+        <a class="btn btn-ghost" href="#roadmap" data-link="x">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2.3h3.3l-7.3 8.3 8.6 11.1h-6.7l-5.2-6.8-6 6.8H1.6l7.8-8.9L1.2 2.3h6.9l4.7 6.2 5.4-6.2zm-1.2 17.4h1.8L7.1 4.1H5.1l11.9 15.6z"/></svg>
+          Follow on X
+        </a>
+      </div>
+      <p class="soon-note" id="soonNote">Socials &amp; contract go live at launch. Beware of fake CAs. Only trust this page and our official X/Telegram.</p>
+    </div>
+  </section>
+
+  <!-- ============ LORE ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Lore</div>
+        <h2>Why <span class="grad">$QNEKO</span>?</h2>
+        <p>Half AI experiment, half house cat, fully Solana degen. Here's the science (sort of).</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="icon">📦</div>
+          <h3>Schrödinger's Chart</h3>
+          <p>The chart is simultaneously pumping and dumping until you open it. Observation collapses the wave function, so check responsibly, and bring snacks.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🧪</div>
+          <h3>Post-Quantum Catnip</h3>
+          <p>Trained on a petabyte of laser-pointer footage and one very confident language model. Quantum Neko computes faster than your RPC, and naps harder than your bags.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🐾</div>
+          <h3>100% Community Powered</h3>
+          <p>No VCs, no suits, just a pride of cats, bots and degens herding photons together. Every meme, raid and reply keeps the quantum engine purring.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOKENOMICS ============ -->
+  <section id="tokenomics">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Tokenomics &amp; Safety</div>
+        <h2>Clean. Simple. <span class="grad">Verified.</span></h2>
+        <p>A standard Solana SPL token built to be easy to check on-chain.</p>
+      </div>
+      <div class="grid tok">
+        <div class="card stat">
+          <div class="icon">🪙</div>
+          <div class="big grad">1,000,000,000</div>
+          <div class="lbl">Total Supply $QNEKO</div>
+        </div>
+        <div class="card stat">
+          <div class="icon">⚖️</div>
+          <div class="big">0% / 0%</div>
+          <div class="lbl">Buy / Sell Tax</div>
+        </div>
+        <div class="card stat">
+          <div class="icon">🔒</div>
+          <div class="big ok">Revoked</div>
+          <div class="lbl">Mint Authority</div>
+        </div>
+        <div class="card stat">
+          <div class="icon">🧊</div>
+          <div class="big ok">Revoked</div>
+          <div class="lbl">Freeze Authority</div>
+        </div>
+        <div class="card stat">
+          <div class="icon">◎</div>
+          <div class="big">Solana SPL</div>
+          <div class="lbl">Token Standard</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO BUY ============ -->
+  <section id="howtobuy">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">How to Buy</div>
+        <h2>Get $QNEKO in <span class="grad">3 Steps</span></h2>
+      </div>
+      <div class="grid g3">
+        <article class="card step">
+          <div class="num">1</div>
+          <div>
+            <h3>Get Phantom Wallet</h3>
+            <p>Download Phantom from <a href="https://phantom.com" target="_blank" rel="noopener" style="color:var(--cyan)">phantom.com</a> or your app store. Create a wallet and keep your recovery phrase offline and private.</p>
+          </div>
+        </article>
+        <article class="card step">
+          <div class="num">2</div>
+          <div>
+            <h3>Load SOL</h3>
+            <p>Buy SOL on an exchange or with Phantom's buy option, then send it to your Phantom address on the <strong>Solana</strong> network. Keep a little extra for fees.</p>
+          </div>
+        </article>
+        <article class="card step">
+          <div class="num">3</div>
+          <div>
+            <h3>Swap for $QNEKO</h3>
+            <p>Open Pump.fun (or Jupiter/Raydium after migration), paste the official $QNEKO contract address, enter your SOL amount and confirm the swap.</p>
+          </div>
+        </article>
+      </div>
+      <div class="steps-cta">
+        <a class="btn btn-primary" href="#howtobuy" data-link="pumpfun">Buy on Pump.fun</a>
+        <a class="btn btn-cyan" href="#howtobuy" data-link="phantom">Get Phantom</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Roadmap</div>
+        <h2>The Quantum <span class="grad">Flight Path</span></h2>
+      </div>
+      <div class="grid g3">
+        <article class="card phase">
+          <div class="ph">PHASE 1</div>
+          <h3>Quantum Awakening</h3>
+          <ul>
+            <li>Launch $QNEKO on Solana</li>
+            <li>Official X &amp; Telegram go live</li>
+            <li>Website, memes &amp; community raids</li>
+            <li>Dexscreener listing &amp; profile</li>
+          </ul>
+        </article>
+        <article class="card phase">
+          <div class="ph">PHASE 2</div>
+          <h3>Superposition</h3>
+          <ul>
+            <li>Grow the holder pride</li>
+            <li>Meme contests &amp; community events</li>
+            <li>CoinGecko / CoinMarketCap listings</li>
+            <li>Trending pushes on Solana trackers</li>
+          </ul>
+        </article>
+        <article class="card phase">
+          <div class="ph">PHASE 3</div>
+          <h3>Entanglement</h3>
+          <ul>
+            <li>CEX listing applications</li>
+            <li>Community partnerships &amp; collabs</li>
+            <li>Quantum Neko merch &amp; NFT art drops</li>
+            <li>Long-term ecosystem expansion</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-brand"><img src="logo.jpg" alt="Quantum Neko logo" width="42" height="42" /> $<span class="grad">QNEKO</span></div>
+    <div class="socials">
+      <a href="#top" data-link="x" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24"><path d="M18.2 2.3h3.3l-7.3 8.3 8.6 11.1h-6.7l-5.2-6.8-6 6.8H1.6l7.8-8.9L1.2 2.3h6.9l4.7 6.2 5.4-6.2zm-1.2 17.4h1.8L7.1 4.1H5.1l11.9 15.6z"/></svg></a>
+      <a href="#top" data-link="telegram" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24"><path d="M21.7 3.3 2.9 10.6c-1 .4-1 1.1-.2 1.4l4.8 1.5 1.9 5.7c.2.6.1.8.8.8.5 0 .8-.2 1.1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.5-1.5zM8.3 13.1l10.4-6.6c.5-.3 1-.1.6.2l-8.9 8-.3 3.6-1.8-5.2z"/></svg></a>
+      <a href="#top" data-link="pumpfun" aria-label="Pump.fun" title="Pump.fun"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></a>
+      <a href="#top" data-link="dexscreener" aria-label="Dexscreener" title="Dexscreener"><svg viewBox="0 0 24 24"><path d="M3 3h2v16h16v2H3V3zm5 10 3.5-4 3 2.5L20 5l1.3 1.6-6.6 7.6-3-2.5L9.4 14.5 8 13z"/></svg></a>
+    </div>
+    <div class="foot-ca">CA: <span data-ca>LAUNCHING SOON ON SOLANA</span></div>
+    <p class="disclaimer">$QNEKO is a community memecoin with no intrinsic value or expectation of financial return. Entertainment purposes only.</p>
+    <p class="copy">© 2026 Quantum Neko · Built on Solana</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  /* ============================================================
+     QNEKO SITE CONFIG  —  edit only these lines after launch
+     ============================================================ */
+  const CONTRACT_ADDRESS = "LAUNCHING SOON ON SOLANA";
+
+  const LINKS = {
+    pumpfun:     "",   // e.g. "https://pump.fun/coin/<MINT_ADDRESS>"
+    dexscreener: "",   // e.g. "https://dexscreener.com/solana/<PAIR_OR_MINT>"
+    telegram:    "https://t.me/+bOMuqiPtjW0wNjE1",
+    x:           "https://x.com/QuantumNekoSol",
+    phantom:     "https://phantom.com"
+  };
+  /* ============================================================ */
+
+  (function () {
+    "use strict";
+
+    // Contract address
+    var isPlaceholder = !CONTRACT_ADDRESS || /launching soon/i.test(CONTRACT_ADDRESS);
+    document.querySelectorAll("[data-ca]").forEach(function (el) { el.textContent = CONTRACT_ADDRESS; });
+
+    var toastEl = document.getElementById("toast");
+    var toastTimer;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    var copyBtn = document.getElementById("copyBtn");
+    var copyLabel = document.getElementById("copyLabel");
+    copyBtn.addEventListener("click", function () {
+      var done = function () {
+        copyBtn.classList.add("copied");
+        copyLabel.textContent = "Copied!";
+        toast(isPlaceholder ? "CA not live yet: launching soon" : "Contract address copied");
+        setTimeout(function () { copyBtn.classList.remove("copied"); copyLabel.textContent = "Copy"; }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(CONTRACT_ADDRESS).then(done, function () { fallbackCopy(CONTRACT_ADDRESS); done(); });
+      } else {
+        fallbackCopy(CONTRACT_ADDRESS); done();
+      }
+    });
+
+    // Social / buy links: use configured URL, otherwise show "coming soon"
+    var FALLBACK_ANCHOR = { pumpfun: "#howtobuy", dexscreener: "#tokenomics", telegram: "#roadmap", x: "#roadmap", phantom: "https://phantom.com" };
+    document.querySelectorAll("[data-link]").forEach(function (a) {
+      var key = a.getAttribute("data-link");
+      var url = (LINKS[key] || "").trim();
+      if (url) {
+        a.setAttribute("href", url);
+        if (/^https?:/i.test(url)) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); }
+      } else {
+        a.setAttribute("href", FALLBACK_ANCHOR[key] || "#top");
+        a.addEventListener("click", function () { toast("Coming soon at launch 🐾"); });
+      }
+    });
+
+    // Mobile menu
+    var menuBtn = document.getElementById("menuBtn");
+    var mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.addEventListener("click", function () {
+      var open = mobileMenu.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    mobileMenu.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { mobileMenu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); });
+    });
+
+    // "Buy $QNEKO" in navbar: if no pump.fun link yet, scroll to hero buy area instead
+    document.querySelectorAll('.nav a[data-link="pumpfun"]').forEach(function (a) {
+      if (!(LINKS.pumpfun || "").trim()) a.setAttribute("href", "#buy");
+    });
+  })();
+</script>
+</body>
+</html>
