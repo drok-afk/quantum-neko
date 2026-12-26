@@ -501,11 +501,11 @@
   /* ============================================================
      QNEKO SITE CONFIG  —  edit only these lines after launch
      ============================================================ */
-  const CONTRACT_ADDRESS = \"FDGZumXuq9EiYW7xbtiWsf1BHnj287vLvA4aXZzipump\";
+  const CONTRACT_ADDRESS = "FDGZumXuq9EiYW7xbtiWsf1BHnj287vLvA4aXZzipump";
 
   const LINKS = {
-    pumpfun:     \"https://pump.fun/coin/FDGZumXuq9EiYW7xbtiWsf1BHnj287vLvA4aXZzipump\",   // e.g. "https://pump.fun/coin/<MINT_ADDRESS>"
-    dexscreener: \"https://dexscreener.com/solana/hodqcqgbqw47r2qpxar3b5u6daz8znozr6zwskojnrhq\",   // e.g. "https://dexscreener.com/solana/<PAIR_OR_MINT>"
+    pumpfun:     "https://pump.fun/coin/FDGZumXuq9EiYW7xbtiWsf1BHnj287vLvA4aXZzipump",   // e.g. "https://pump.fun/coin/<MINT_ADDRESS>"
+    dexscreener: "https://dexscreener.com/solana/hodqcqgbqw47r2qpxar3b5u6daz8znozr6zwskojnrhq",   // e.g. "https://dexscreener.com/solana/<PAIR_OR_MINT>"
     telegram:    "https://t.me/+bOMuqiPtjW0wNjE1",
     x:           "https://x.com/QuantumNekoSol",
     phantom:     "https://phantom.com"
@@ -556,7 +556,7 @@
     });
 
     // Social / buy links: use configured URL, otherwise show "coming soon"
-    var FALLBACK_ANCHOR = { pumpfun: \"https://pump.fun/coin/FDGZumXuq9EiYW7xbtiWsf1BHnj287vLvA4aXZzipump\", dexscreener: \"https://dexscreener.com/solana/hodqcqgbqw47r2qpxar3b5u6daz8znozr6zwskojnrhq\", telegram: "#roadmap", x: "#roadmap", phantom: "https://phantom.com" };
+    var FALLBACK_ANCHOR = { pumpfun: "https://pump.fun/coin/FDGZumXuq9EiYW7xbtiWsf1BHnj287vLvA4aXZzipump", dexscreener: "https://dexscreener.com/solana/hodqcqgbqw47r2qpxar3b5u6daz8znozr6zwskojnrhq", telegram: "#roadmap", x: "#roadmap", phantom: "https://phantom.com" };
     document.querySelectorAll("[data-link]").forEach(function (a) {
       var key = a.getAttribute("data-link");
       var url = (LINKS[key] || "").trim();
